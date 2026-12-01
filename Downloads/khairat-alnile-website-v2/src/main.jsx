@@ -608,7 +608,7 @@ function App() {
               <div className="contact-actions">
                 <a
                   className="btn btn-gold"
-                  href="https://www.facebook.com/share/p/1E2PiVsAsi/?mibextid=wwXIfr"
+                  href="https://www.facebook.com/profile.php?id=61590635494489"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
