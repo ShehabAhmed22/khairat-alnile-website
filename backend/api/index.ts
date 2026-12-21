@@ -1,4 +1,5 @@
 import 'reflect-metadata';
+import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { ExpressAdapter } from '@nestjs/platform-express';
 import express from 'express';
@@ -10,6 +11,7 @@ let isInitialized = false;
 async function bootstrap() {
   if (!isInitialized) {
     const app = await NestFactory.create(AppModule, new ExpressAdapter(server));
+    app.setGlobalPrefix('api');
 
     const allowedOrigins = (process.env.FRONTEND_URL || '')
       .split(',')
@@ -20,6 +22,14 @@ async function bootstrap() {
       origin: allowedOrigins.length > 0 ? allowedOrigins : true,
       credentials: true,
     });
+
+    app.useGlobalPipes(
+      new ValidationPipe({
+        whitelist: true,
+        forbidNonWhitelisted: true,
+        transform: true,
+      }),
+    );
 
     await app.init();
     isInitialized = true;
