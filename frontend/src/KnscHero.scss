@@ -1,0 +1,954 @@
+$gold: #e9b65a;
+$navy: #0d2c5c;
+$teal: #0b3a47;
+
+.knh {
+  --u: min(calc(100vw / 1672), calc(100vh / 941));
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 520px;
+  overflow: hidden;
+  isolation: isolate;
+  direction: ltr;
+  color: #fff;
+
+  * {
+    box-sizing: border-box;
+  }
+  a {
+    text-decoration: none;
+  }
+
+  &-bg,
+  &-shade,
+  &-waves {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  &-bg {
+    background: url("/images/hero-background.png") center bottom / cover
+      no-repeat;
+    z-index: -3;
+  }
+
+  &-shade {
+    z-index: -2;
+    background: linear-gradient(
+      90deg,
+      #083f52 0%,
+      rgba(8, 66, 82, 0.96) 30%,
+      rgba(14, 76, 92, 0.7) 45%,
+      rgba(255, 228, 190, 0.12) 62%,
+      transparent 100%
+    );
+  }
+
+  &-waves {
+    z-index: 1;
+  }
+
+  /* ===== NAVBAR ===== */
+  &-nav {
+    position: absolute;
+    z-index: 10;
+    top: calc(22 * var(--u));
+    left: 3%;
+    right: 2%;
+    height: calc(100 * var(--u));
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    padding: 0 calc(36 * var(--u));
+    border-radius: 100px;
+    background: rgba(250, 244, 232, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(14px);
+  }
+
+  &-brand {
+    display: flex;
+    align-items: center;
+    gap: calc(28 * var(--u));
+    padding-left: calc(46 * var(--u));
+    border-left: 1px solid #c79d4d;
+  }
+
+  &-brand-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    white-space: nowrap;
+
+    b {
+      direction: rtl;
+      color: $navy;
+      font-size: calc(17 * var(--u));
+    }
+    small {
+      color: #a77a2d;
+      font-size: calc(13 * var(--u));
+      font-weight: 700;
+    }
+  }
+
+  /* يقص علامة KNSC بس من صورة اللوجو */
+  &-mark {
+    order: -1;
+    position: relative;
+    overflow: hidden;
+    width: calc(142 * var(--u));
+    height: calc(68 * var(--u));
+    mix-blend-mode: multiply;
+
+    img {
+      position: absolute;
+      width: calc(212 * var(--u));
+      max-width: none;
+      left: calc(-36 * var(--u));
+      top: calc(-52 * var(--u));
+    }
+  }
+
+  &-links {
+    flex: 1;
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-evenly;
+    padding: 0 calc(30 * var(--u));
+
+    a {
+      flex: 1;
+      text-align: center;
+      white-space: nowrap;
+      direction: rtl;
+      color: $teal;
+      font-size: calc(20 * var(--u));
+      font-weight: 700;
+
+      & + a {
+        border-right: 1px solid #c79d4d80;
+      }
+      &:hover {
+        color: #a77a2d;
+      }
+    }
+  }
+
+  &-cta {
+    display: flex;
+    direction: rtl;
+    align-items: center;
+    justify-content: center;
+    gap: calc(18 * var(--u));
+    width: calc(186 * var(--u));
+    height: calc(60 * var(--u));
+    border-radius: 100px;
+    background: $teal;
+    color: #fff;
+    font-size: calc(19 * var(--u));
+    font-weight: 700;
+
+    svg {
+      width: 1.2em;
+    }
+  }
+
+  &-toggle {
+    display: none;
+  }
+
+  /* ===== المحتوى: نفس إحداثيات التصميم 1672×941 ===== */
+  &-stage {
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    top: 50%;
+    width: calc(1672 * var(--u));
+    height: calc(941 * var(--u));
+    transform: translate(-50%, -50%);
+
+    > * {
+      position: absolute;
+      margin: 0;
+    }
+  }
+
+  &-tag {
+    left: calc(98 * var(--u));
+    top: calc(197 * var(--u));
+    width: calc(610 * var(--u));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-direction: row-reverse;
+    direction: ltr;
+    font-size: calc(21 * var(--u));
+    font-weight: 600;
+
+    i {
+      width: calc(136 * var(--u));
+      height: 2px;
+      background: $gold;
+    }
+    em {
+      color: $gold;
+      font-style: normal;
+    }
+  }
+
+  &-title,
+  &-text {
+    right: calc((1672 - 740) * var(--u));
+    direction: rtl;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  &-title {
+    top: calc(258 * var(--u));
+    font-weight: 900;
+    letter-spacing: 0;
+
+    span {
+      display: block;
+      line-height: 1.35;
+      font-size: calc(76 * var(--u));
+    }
+    span + span {
+      color: $gold;
+      font-size: calc(84 * var(--u));
+      line-height: 1.2;
+    }
+  }
+
+  &-text {
+    top: calc(498 * var(--u));
+    font-size: calc(22 * var(--u));
+    line-height: calc(35 * var(--u));
+    font-weight: 600;
+  }
+
+  &-actions {
+    left: calc(98 * var(--u));
+    top: calc(634 * var(--u));
+    display: flex;
+    gap: calc(29 * var(--u));
+
+    a {
+      display: flex;
+      direction: rtl;
+      align-items: center;
+      justify-content: center;
+      gap: calc(28 * var(--u));
+      height: calc(70 * var(--u));
+      border-radius: 100px;
+      font-size: calc(22 * var(--u));
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    svg {
+      width: 1.1em;
+    }
+    .ghost {
+      width: calc(273 * var(--u));
+      border: 2px solid #fff;
+      color: #fff;
+    }
+    .gold {
+      width: calc(246 * var(--u));
+      background: $gold;
+      color: $teal;
+    }
+  }
+
+  &-proof {
+    left: calc(133 * var(--u));
+    top: calc(752 * var(--u));
+    display: flex;
+    font-size: calc(19 * var(--u));
+    line-height: 1.4;
+    font-weight: 700;
+
+    span {
+      display: flex;
+      direction: rtl;
+      align-items: center;
+      gap: calc(14 * var(--u));
+      text-align: center;
+      padding: 0 calc(42 * var(--u));
+    }
+    span:first-child {
+      padding-left: 0;
+    }
+    span + span {
+      border-left: 1px solid #ffffff90;
+    }
+    svg {
+      width: calc(50 * var(--u));
+      height: auto;
+      color: $gold;
+    }
+  }
+
+  &-ring {
+    left: calc(940 * var(--u));
+    top: calc(143 * var(--u));
+    width: calc(500 * var(--u));
+    height: calc(500 * var(--u));
+    border-radius: 50%;
+    border: 2px solid rgba(233, 182, 90, 0.55);
+    background: radial-gradient(
+      circle,
+      rgba(255, 250, 240, 0.92) 35%,
+      rgba(255, 244, 225, 0.45) 70%
+    );
+    box-shadow: 0 0 60px rgba(255, 240, 210, 0.55);
+  }
+
+  &-logo {
+    left: calc(954 * var(--u));
+    top: calc(100 * var(--u));
+    width: calc(540 * var(--u));
+    height: calc(540 * var(--u));
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+
+  &-more {
+    left: calc(836 * var(--u));
+    bottom: calc(29 * var(--u));
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(6 * var(--u));
+    color: #fff;
+    font-size: calc(17 * var(--u));
+    font-weight: 700;
+
+    span {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: calc(42 * var(--u));
+      height: calc(42 * var(--u));
+      border: 1px solid #fff;
+      border-radius: 50%;
+
+      &::before,
+      &::after {
+        content: "";
+        position: absolute;
+        width: calc(146 * var(--u));
+        height: 1px;
+        background: #ffffff90;
+      }
+      &::before {
+        right: calc(100% + 14 * var(--u));
+      }
+      &::after {
+        left: calc(100% + 14 * var(--u));
+      }
+    }
+  }
+}
+
+/* ===== MOBILE / TABLET ===== */
+@media (max-width: 900px) {
+  .knh {
+    height: auto;
+    min-height: 100svh;
+
+    &-shade {
+      background: rgba(8, 55, 70, 0.9);
+    }
+    &-waves,
+    &-ring,
+    &-logo,
+    &-more,
+    &-brand-text,
+    &-cta {
+      display: none;
+    }
+
+    &-nav {
+      height: 64px;
+      padding: 0 20px;
+      justify-content: space-between;
+    }
+    &-brand {
+      border: 0;
+      padding: 0;
+    }
+    &-mark {
+      width: 90px;
+      height: 44px;
+      img {
+        width: 134px;
+        left: -23px;
+        top: -33px;
+      }
+    }
+    &-toggle {
+      display: block;
+      border: 0;
+      background: none;
+      color: $teal;
+    }
+
+    &-links {
+      display: none;
+      position: absolute;
+      top: 72px;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      padding: 12px;
+      border-radius: 16px;
+      background: #fbf8f0;
+
+      &.open {
+        display: flex;
+      }
+      a {
+        font-size: 14px;
+        padding: 8px;
+        border: 0 !important;
+      }
+    }
+
+    &-stage {
+      position: static;
+      transform: none;
+      width: 100%;
+      height: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      padding: 110px 20px 50px;
+      text-align: center;
+
+      > * {
+        position: static;
+      }
+    }
+
+    &-tag {
+      width: auto;
+      gap: 10px;
+      font-size: 12px;
+      i {
+        width: 24px;
+      }
+    }
+    &-title,
+    &-text {
+      text-align: center;
+      white-space: normal;
+    }
+    &-title span {
+      font-size: 36px;
+    }
+    &-title span + span {
+      font-size: 36px;
+    }
+    &-text {
+      font-size: 14px;
+      line-height: 2;
+      br {
+        display: none;
+      }
+    }
+
+    &-actions {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      a {
+        height: 48px;
+        font-size: 13px;
+        gap: 10px;
+      }
+      .ghost,
+      .gold {
+        width: 210px;
+      }
+    }
+
+    &-proof {
+      font-size: 12px;
+      span {
+        padding: 0 14px;
+        gap: 8px;
+      }
+      svg {
+        width: 28px;
+      }
+    }
+  }
+}
+
+/* ===== تعديل: الكلام يمين، اللوجو شمال ===== */
+@media (min-width: 901px) {
+  /* إزالة المربع الأبيض ورا اللوجو */
+  .knh .knh-stage {
+    z-index: auto;
+    transform: none;
+    left: calc(50% - 836 * var(--u));
+    top: calc(50% - 470.5 * var(--u));
+  }
+  .knh .knh-logo {
+    left: calc(178 * var(--u));
+    filter: brightness(1.03);
+  }
+  .knh .knh-ring {
+    left: calc(232 * var(--u));
+  }
+
+  /* عكس الخلفية */
+  .knh .knh-bg,
+  .knh .knh-waves {
+    transform: scaleX(-1);
+  }
+  .knh .knh-waves {
+    z-index: auto;
+  }
+  .knh .knh-shade {
+    background: linear-gradient(
+      270deg,
+      #083f52 0%,
+      rgba(8, 66, 82, 0.96) 30%,
+      rgba(14, 76, 92, 0.7) 45%,
+      rgba(255, 228, 190, 0.12) 62%,
+      transparent 100%
+    );
+  }
+
+  /* الكلام يمين وأصغر */
+  .knh .knh-tag,
+  .knh .knh-title,
+  .knh .knh-text,
+  .knh .knh-actions,
+  .knh .knh-proof {
+    left: auto;
+    right: calc(120 * var(--u));
+  }
+  .knh .knh-tag {
+    top: calc(225 * var(--u));
+    width: calc(500 * var(--u));
+    font-size: calc(18 * var(--u));
+  }
+  .knh .knh-tag i {
+    width: calc(100 * var(--u));
+  }
+  .knh .knh-title {
+    top: calc(278 * var(--u));
+  }
+  .knh .knh-title span {
+    font-size: calc(56 * var(--u));
+  }
+  .knh .knh-title span + span {
+    font-size: calc(62 * var(--u));
+  }
+  .knh .knh-text {
+    top: calc(464 * var(--u));
+    font-size: calc(18 * var(--u));
+    line-height: calc(32 * var(--u));
+  }
+  .knh .knh-actions {
+    top: calc(595 * var(--u));
+    gap: calc(20 * var(--u));
+  }
+  .knh .knh-actions a {
+    height: calc(58 * var(--u));
+    font-size: calc(18 * var(--u));
+    gap: calc(18 * var(--u));
+  }
+  .knh .knh-actions .ghost,
+  .knh .knh-actions .gold {
+    width: calc(225 * var(--u));
+  }
+  .knh .knh-proof {
+    top: calc(695 * var(--u));
+    font-size: calc(16 * var(--u));
+  }
+  .knh .knh-proof svg {
+    width: calc(40 * var(--u));
+  }
+  .knh .knh-proof span:last-child {
+    padding-right: 0;
+  }
+}
+
+/* ===== تعديل: هيدر أصغر وشفاف ===== */
+@media (min-width: 901px) {
+  .knh .knh-nav {
+    height: calc(72 * var(--u));
+    top: calc(18 * var(--u));
+    left: 5%;
+    right: 5%;
+    padding: 0 calc(18 * var(--u));
+    background: rgba(255, 255, 255, 0.55);
+    border-color: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(16px);
+  }
+
+  .knh .knh-links a {
+    font-size: max(11px, calc(16 * var(--u)));
+  }
+  .knh .knh-brand {
+    gap: calc(16 * var(--u));
+    padding-left: calc(26 * var(--u));
+  }
+  .knh .knh-brand-text b {
+    font-size: max(10px, calc(14 * var(--u)));
+  }
+  .knh .knh-brand-text small {
+    font-size: max(8px, calc(10.5 * var(--u)));
+  }
+
+  .knh .knh-mark {
+    width: calc(102 * var(--u));
+    height: calc(49 * var(--u));
+  }
+  .knh .knh-mark img {
+    width: calc(152 * var(--u));
+    left: calc(-26 * var(--u));
+    top: calc(-37.5 * var(--u));
+  }
+
+  .knh .knh-cta {
+    width: calc(148 * var(--u));
+    height: calc(46 * var(--u));
+    font-size: max(11px, calc(15 * var(--u)));
+    gap: calc(10 * var(--u));
+  }
+}
+
+.knh .knh-mark {
+  mix-blend-mode: normal;
+}
+
+/* =========================================
+   KNSC HERO - PROFESSIONAL ANIMATIONS
+========================================= */
+
+/* ظهور العناصر تدريجياً */
+@keyframes knhFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes knhFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* حركة عائمة للوجو */
+@keyframes knhFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* نبض الإطار الذهبي */
+@keyframes knhRingPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 35px rgba(255, 240, 210, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 65px rgba(233, 182, 90, 0.65);
+  }
+}
+
+/* حركة سهم اكتشف المزيد */
+@keyframes knhArrowBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(7px);
+  }
+}
+
+/* ===== HERO ANIMATION ===== */
+
+.knh {
+  .knh-tag {
+    opacity: 0;
+    animation: knhFadeUp 0.8s ease forwards;
+    animation-delay: 0.15s;
+  }
+
+  .knh-title {
+    opacity: 0;
+    animation: knhFadeUp 0.9s ease forwards;
+    animation-delay: 0.35s;
+  }
+
+  .knh-text {
+    opacity: 0;
+    animation: knhFadeUp 0.9s ease forwards;
+    animation-delay: 0.55s;
+  }
+
+  .knh-actions {
+    opacity: 0;
+    animation: knhFadeUp 0.9s ease forwards;
+    animation-delay: 0.75s;
+  }
+
+  .knh-proof {
+    opacity: 0;
+    animation: knhFadeUp 0.9s ease forwards;
+    animation-delay: 0.95s;
+  }
+
+  .knh-logo {
+    animation: knhFloat 5s ease-in-out infinite;
+    transform-origin: center;
+  }
+
+  .knh-ring {
+    animation: knhRingPulse 4s ease-in-out infinite;
+  }
+
+  .knh-more span svg {
+    animation: knhArrowBounce 1.5s ease-in-out infinite;
+  }
+}
+
+/* ===== BUTTON HOVER EFFECTS ===== */
+
+.knh {
+  .knh-actions a,
+  .knh-cta {
+    position: relative;
+    overflow: hidden;
+    transition:
+      background-color 0.35s ease,
+      color 0.35s ease,
+      border-color 0.35s ease,
+      transform 0.35s ease,
+      box-shadow 0.35s ease;
+
+    svg {
+      transition: transform 0.35s ease;
+    }
+  }
+
+  /* زر تعرف على الشركة */
+  .knh-actions .ghost {
+    background: transparent;
+    border: 2px solid #fff;
+    color: #fff;
+
+    &:hover {
+      background: $gold;
+      border-color: $gold;
+      color: $teal;
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(233, 182, 90, 0.25);
+
+      svg {
+        transform: rotate(-15deg) scale(1.15);
+      }
+    }
+  }
+
+  /* زر اكتشف خدماتنا */
+  .knh-actions .gold {
+    background: $gold;
+    color: $teal;
+
+    &:hover {
+      background: #fff;
+      color: $navy;
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+
+      svg {
+        transform: translateX(-6px);
+      }
+    }
+  }
+
+  /* زر ابدأ التعاون */
+  .knh-cta {
+    &:hover {
+      background: $gold;
+      color: $teal;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 22px rgba(233, 182, 90, 0.3);
+
+      svg {
+        transform: translateX(-5px);
+      }
+    }
+  }
+
+  /* روابط الهيدر */
+  .knh-links a {
+    position: relative;
+    transition: color 0.3s ease;
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: -7px;
+      right: 50%;
+      width: 0;
+      height: 2px;
+      background: $gold;
+      transition:
+        width 0.3s ease,
+        right 0.3s ease;
+    }
+
+    &:hover {
+      color: #a77a2d;
+
+      &::after {
+        width: 65%;
+        right: 17.5%;
+      }
+    }
+  }
+}
+
+/* ===== MOBILE FIXED HEADER ===== */
+
+@media (max-width: 900px) {
+  .knh {
+    position: relative;
+    z-index: 20;
+    overflow: visible;
+    min-height: 100svh;
+    isolation: isolate;
+
+    .knh-nav {
+      position: fixed;
+      top: max(10px, env(safe-area-inset-top));
+      left: 4%;
+      right: 4%;
+      width: 92%;
+      height: 62px;
+      z-index: 1000;
+
+      padding: 0 16px;
+      border-radius: 50px;
+
+      background: rgba(251, 248, 240, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+
+      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.12);
+
+      transition:
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+    }
+
+    .knh-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background: rgba(233, 182, 90, 0.2);
+        color: #a77a2d;
+      }
+    }
+
+    .knh-links {
+      z-index: 1001;
+      top: 72px;
+      padding: 12px;
+      background: rgba(251, 248, 240, 0.98);
+      border: 1px solid rgba(201, 157, 77, 0.25);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.13);
+
+      a {
+        padding: 12px;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+
+        &:hover {
+          color: #a77a2d;
+          background: rgba(233, 182, 90, 0.15);
+        }
+      }
+    }
+
+    /* مساحة كافية أسفل الهيدر */
+    .knh-stage {
+      padding-top: 115px;
+    }
+
+    /* تصغير حركة اللوجو عند الشاشات الصغيرة غير مطلوب لأنه مخفي */
+    .knh-actions a {
+      transition: all 0.3s ease;
+    }
+
+    .knh-actions .ghost:hover {
+      background: $gold;
+      color: $teal;
+      border-color: $gold;
+    }
+
+    .knh-actions .gold:hover {
+      background: #fff;
+      color: $navy;
+    }
+  }
+}
+
+/* احترام إعداد تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+  .knh *,
+  .knh *::before,
+  .knh *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .knh .knh-tag,
+  .knh .knh-title,
+  .knh .knh-text,
+  .knh .knh-actions,
+  .knh .knh-proof {
+    opacity: 1;
+  }
+}

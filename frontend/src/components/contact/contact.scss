@@ -1,0 +1,32 @@
+.kn-form-card {
+  --m-primary: #123a5c;
+  --m-border: #dbe3ea;
+  max-width: 720px; margin: 2rem auto 0; background: #fff; color: #1b2733;
+  border-radius: 20px; padding: 2rem 1.75rem; direction: rtl;
+  box-shadow: 0 18px 50px rgba(8, 20, 35, 0.18);
+
+  h3 { margin: 0 0 .35rem; font-size: 1.3rem; color: var(--m-primary); }
+  .kn-form__sub { margin: 0 0 1.25rem; color: #6a7885; font-size: .95rem; }
+  form { display: grid; gap: 1rem; }
+  .kn-form__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .kn-form__full { grid-column: 1 / -1; }
+  label { display: grid; gap: .4rem; font-size: .92rem; font-weight: 600; }
+  input, textarea {
+    font: inherit; font-weight: 400; padding: .75rem .9rem; border: 1px solid var(--m-border);
+    border-radius: 12px; outline: none; resize: vertical; width: 100%; transition: border-color .2s, box-shadow .2s;
+  }
+  input:focus, textarea:focus { border-color: var(--m-primary); box-shadow: 0 0 0 3px rgba(18, 58, 92, .12); }
+  small { color: #b3261e; font-weight: 400; }
+  button.btn { border: 0; font: inherit; cursor: pointer; justify-content: center; justify-self: start; }
+  button.btn:disabled { opacity: .6; cursor: not-allowed; }
+  .kn-form__alert { background: #fdecea; color: #b3261e; padding: .65rem .85rem; border-radius: 10px; font-size: .9rem; }
+  .kn-form__done { text-align: center; display: grid; gap: .6rem; justify-items: center; padding: 1rem 0; }
+  .kn-form__done svg { color: #17a05d; }
+  .kn-form__done p { margin: 0 0 .75rem; color: #6a7885; }
+}
+@media (max-width: 600px) {
+  .kn-form-card { padding: 1.5rem 1.1rem; .kn-form__grid { grid-template-columns: 1fr; } }
+}
+
+html { scroll-behavior: smooth; }
+.kn-form-card { scroll-margin-top: 110px; }

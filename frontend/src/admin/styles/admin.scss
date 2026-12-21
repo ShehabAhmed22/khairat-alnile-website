@@ -1,0 +1,59 @@
+.kn-admin {
+  --kn-primary: #123a5c;
+  --kn-primary-dark: #0b2540;
+  --kn-primary-soft: #e6edf4;
+  --kn-accent: #c9a24b;
+  --kn-bg: #f4f6f8;
+  --kn-card: #ffffff;
+  --kn-text: #1b2733;
+  --kn-muted: #6a7885;
+  --kn-border: #e1e7ed;
+  font-family: inherit; color: var(--kn-text); background: var(--kn-bg); min-height: 100vh; direction: rtl;
+
+  * { box-sizing: border-box; }
+  button, input, select { font: inherit; }
+
+  .kn-login { min-height: 100vh; display: grid; place-items: center; padding: 1rem;
+    background: linear-gradient(135deg, var(--kn-primary), var(--kn-primary-dark)); }
+  .kn-login__card { width: 100%; max-width: 400px; background: var(--kn-card); border-radius: 18px; padding: 2rem; box-shadow: 0 20px 50px rgba(0,0,0,.25); border-top: 4px solid var(--kn-accent); }
+  .kn-login__card h1 { margin: 0 0 .25rem; font-size: 1.5rem; color: var(--kn-primary); }
+  .kn-login__card p { margin: 0 0 1.5rem; color: var(--kn-muted); }
+
+  .kn-field { display: grid; gap: .35rem; margin-bottom: 1rem; font-size: .9rem; }
+  .kn-field input, .kn-input, .kn-select { padding: .7rem .9rem; border: 1px solid var(--kn-border); border-radius: 10px; background: #fff; outline: none; transition: border-color .2s, box-shadow .2s; }
+  .kn-field input:focus, .kn-input:focus, .kn-select:focus { border-color: var(--kn-primary); box-shadow: 0 0 0 3px var(--kn-primary-soft); }
+
+  .kn-btn { border: 0; cursor: pointer; padding: .7rem 1.2rem; border-radius: 10px; background: var(--kn-primary); color: #fff; font-weight: 600; transition: filter .2s, transform .1s; }
+  .kn-btn:hover { filter: brightness(1.12); } .kn-btn:active { transform: scale(.98); } .kn-btn:disabled { opacity: .6; cursor: not-allowed; }
+  .kn-btn--ghost { background: transparent; color: var(--kn-primary); border: 1px solid var(--kn-primary); }
+  .kn-btn--block { width: 100%; }
+  .kn-error { background: #fdecea; color: #b3261e; padding: .6rem .8rem; border-radius: 10px; margin-bottom: 1rem; font-size: .9rem; }
+
+  .kn-top { display: flex; justify-content: space-between; align-items: center; padding: 1rem clamp(1rem, 4vw, 2.5rem); background: var(--kn-card); border-bottom: 1px solid var(--kn-border); position: sticky; top: 0; z-index: 5; }
+  .kn-top h1 { margin: 0; font-size: 1.15rem; color: var(--kn-primary); }
+  .kn-top span { color: var(--kn-muted); font-size: .85rem; margin-inline-end: 1rem; }
+
+  .kn-main { max-width: 1200px; margin: 0 auto; padding: clamp(1rem, 3vw, 2rem); }
+  .kn-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+  .kn-stat { background: var(--kn-card); border: 1px solid var(--kn-border); border-radius: 14px; padding: 1.1rem; border-top: 4px solid var(--c, var(--kn-primary)); }
+  .kn-stat b { display: block; font-size: 1.9rem; } .kn-stat small { color: var(--kn-muted); }
+
+  .kn-toolbar { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 1rem; }
+  .kn-toolbar .kn-input { flex: 1 1 220px; }
+
+  .kn-list { display: grid; gap: .75rem; }
+  .kn-row { background: var(--kn-card); border: 1px solid var(--kn-border); border-radius: 14px; padding: 1rem 1.1rem; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: .35rem 1rem; transition: box-shadow .2s, transform .2s; }
+  .kn-row:hover { box-shadow: 0 8px 24px rgba(0,0,0,.07); transform: translateY(-2px); }
+  .kn-row__meta { color: var(--kn-muted); font-size: .85rem; }
+  .kn-row p { grid-column: 1 / -1; margin: 0; color: var(--kn-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .kn-badge { padding: .2rem .7rem; border-radius: 999px; font-size: .78rem; font-weight: 600; background: var(--b-bg); color: var(--b-fg); align-self: start; }
+  .kn-empty { text-align: center; color: var(--kn-muted); padding: 3rem 1rem; }
+  .kn-pager { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 1.25rem; }
+
+  .kn-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 20; }
+  .kn-drawer { position: fixed; top: 0; bottom: 0; left: 0; width: min(480px, 100%); background: var(--kn-card); z-index: 21; padding: 1.5rem; overflow-y: auto; box-shadow: 0 0 40px rgba(0,0,0,.2); }
+  .kn-drawer h2 { margin-top: 0; color: var(--kn-primary); }
+  .kn-drawer dl { margin: 1rem 0; } .kn-drawer dt { color: var(--kn-muted); font-size: .8rem; margin-top: .9rem; }
+  .kn-drawer dd { margin: .2rem 0 0; white-space: pre-wrap; word-break: break-word; }
+}
