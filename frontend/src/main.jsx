@@ -430,7 +430,6 @@ function App() {
                   <Facebook size={18} />
                   صفحة الشركة على فيسبوك
                 </a>
-
               </div>
             </motion.div>
 
