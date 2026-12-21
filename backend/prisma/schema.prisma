@@ -4,7 +4,7 @@ generator client {
 }
 
 datasource db {
-  provider = "mysql"
+  provider = "postgresql"
 }
 
 enum MessageStatus {
@@ -27,7 +27,7 @@ model Message {
   id        String        @id @default(cuid())
   name      String
   phone     String
-  comment   String        @db.Text
+  comment   String
   status    MessageStatus @default(NEW)
   createdAt DateTime      @default(now())
   updatedAt DateTime      @updatedAt
