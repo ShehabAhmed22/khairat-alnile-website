@@ -11,6 +11,7 @@ import {
   ArrowLeft,
 } from "lucide-react";
 import "./KnscAbout.scss";
+import VisionMission from "./components/vision/VisionMission";
 
 const goals = [
   {
@@ -202,6 +203,8 @@ export default function KnscAbout() {
               <div className="knab-visual-corner corner-bottom" />
             </motion.div>
           </motion.div>
+
+          <VisionMission />
 
           {/* Goals section */}
           <div className="knab-goals-section" id="objectives">
